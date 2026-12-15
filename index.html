@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Estudo ENEM • Mensagens e Revisão</title>
+  <style>
+    :root {
+      --bg-app: #0b141a;
+      --bg-panel: #111b21;
+      --bg-header: #202c33;
+      --bg-input: #2a3942;
+      --bg-hover: #202c33;
+      --bubble-out: #005c4b;
+      --bubble-in: #202c33;
+      --accent: #00a884;
+      --accent-hover: #06cf9c;
+      --text-main: #e9edef;
+      --text-muted: #8696a0;
+      --border: #222e35;
+      --danger: #ef5350;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-app);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1100px;
+      height: 100dvh;
+      display: flex;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .onboarding {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 20, 26, 0.96);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .onboarding-card {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .onboarding-card h1 {
+      font-size: 1.35rem;
+      color: var(--text-main);
+    }
+
+    .onboarding-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .phone-row select {
+      width: 108px;
+      flex-shrink: 0;
+    }
+
+    .phone-row input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="text"], input[type="tel"], select {
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, input[type="tel"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b141a;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .sidebar {
+      width: 360px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      flex-shrink: 0;
+    }
+
+    .sidebar-header {
+      height: 64px;
+      background: var(--bg-header);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #0b141a;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .avatar.private {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-input);
+      color: var(--text-main);
+    }
+
+    .quick-create {
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chat-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(34, 46, 53, 0.5);
+      transition: background 0.15s;
+    }
+
+    .chat-item:hover, .chat-item.active {
+      background: var(--bg-hover);
+    }
+
+    .chat-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chat-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+      gap: 6px;
+    }
+
+    .chat-item-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-item-tag {
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .chat-item-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #0b141a;
+      position: relative;
+      min-width: 0;
+    }
+
+    .chat-header {
+      height: 64px;
+      background: var(--bg-header);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: none;
+    }
+
+    .chat-title-wrap {
+      min-width: 0;
+    }
+
+    .chat-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-status {
+      font-size: 0.78rem;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: none;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #0b141a;
+    }
+
+    .simulado-drawer {
+      background: #182229;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 45dvh;
+      overflow-y: auto;
+    }
+
+    .simulado-drawer.open {
+      display: flex;
+    }
+
+    .simulado-q {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .simulado-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--bg-header);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--accent);
+      background: rgba(0, 168, 132, 0.2);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 83, 80, 0.2);
+    }
+
+    .messages-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 78%;
+    }
+
+    .msg-row.mine {
+      align-self: flex-end;
+    }
+
+    .msg-row.theirs {
+      align-self: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      line-height: 1.4;
+      word-wrap: break-word;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.25);
+    }
+
+    .msg-row.mine .msg-bubble {
+      background: var(--bubble-out);
+      border-top-right-radius: 2px;
+    }
+
+    .msg-row.theirs .msg-bubble {
+      background: var(--bubble-in);
+      border-top-left-radius: 2px;
+    }
+
+    .msg-sender {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #53bdeb;
+      margin-bottom: 3px;
+    }
+
+    .msg-meta {
+      font-size: 0.68rem;
+      color: rgba(233, 237, 239, 0.65);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .msg-bubble img {
+      max-width: 240px;
+      max-height: 260px;
+      border-radius: 8px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .msg-bubble audio {
+      width: 230px;
+      height: 36px;
+      margin-top: 4px;
+    }
+
+    .composer {
+      min-height: 62px;
+      background: var(--bg-header);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .composer input[type="text"] {
+      flex: 1;
+      border-radius: 20px;
+      padding: 10px 16px;
+    }
+
+    .send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #0b141a;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .send-btn.recording {
+      background: var(--danger);
+      color: #fff;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-header);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 390px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #233138;
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      z-index: 60;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+      }
+      .chat-main {
+        display: none;
+        width: 100%;
+      }
+      .app-shell.in-chat .sidebar {
+        display: none;
+      }
+      .app-shell.in-chat .chat-main {
+        display: flex;
+      }
+      .back-btn {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="onboarding" id="onboarding">
+    <div class="onboarding-card">
+      <h1>Entrar com Telefone</h1>
+      <p>Informe seu número para identificar suas conversas privadas com amigos e grupos de estudo.</p>
+      <div class="field-group">
+        <label>Seu nome</label>
+        <input type="text" id="setupName" placeholder="Ex: Gabi" maxlength="25" />
+      </div>
+      <div class="field-group">
+        <label>Número de telefone (DDD + número)</label>
+        <div class="phone-row">
+          <select id="setupDdi">
+            <option value="55" selected>BR +55</option>
+            <option value="351">PT +351</option>
+            <option value="1">US/CA +1</option>
+          </select>
+          <input type="tel" id="setupPhone" placeholder="(61) 99999-9999" inputmode="numeric" maxlength="18" />
+        </div>
+      </div>
+      <button class="btn-primary" id="saveProfileBtn">Entrar</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chatModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Nova Conversa por Telefone</h3>
+      <div class="field-group">
+        <label id="modalNameLabel">Nome do contato ou grupo</label>
+        <input type="text" id="modalRoomName" placeholder="Ex: Lucas" />
+      </div>
+      <div class="field-group" id="modalPhoneGroup">
+        <label>Telefone do amigo (DDD + número)</label>
+        <div class="phone-row">
+          <select id="modalDdi">
+            <option value="55" selected>BR +55</option>
+            <option value="351">PT +351</option>
+            <option value="1">US/CA +1</option>
+          </select>
+          <input type="tel" id="modalPhoneInput" placeholder="(61) 98888-8888" inputmode="numeric" maxlength="18" />
+        </div>
+      </div>
+      <div class="field-group" id="modalGroupCodeGroup" style="display:none;">
+        <label>Código do grupo</label>
+        <input type="text" id="modalGroupCode" placeholder="Ex: enem-redacao-2026" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn-secondary" id="closeModalBtn">Cancelar</button>
+        <button class="btn-primary" id="confirmModalBtn">Iniciar Conversa</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="user-badge" id="editProfileBtn" title="Editar nome ou telefone">
+          <div class="avatar" id="myAvatar">G</div>
+          <div style="min-width:0;">
+            <div style="font-weight:600; font-size:0.95rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="myDisplayName">Você</div>
+            <div style="font-size:0.75rem; color:var(--accent); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="myPhoneSub">Sem telefone</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="icon-btn" id="editPhoneQuickBtn" title="Alterar telefone">📱</button>
+        </div>
+      </div>
+
+      <div class="quick-create">
+        <button class="btn-secondary" id="newPrivateBtn">+ Chat por Telefone</button>
+        <button class="btn-secondary" id="newGroupBtn">+ Grupo ENEM</button>
+      </div>
+
+      <div class="chat-list" id="chatList"></div>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <button class="icon-btn back-btn" id="backToListBtn">←</button>
+          <div class="avatar private" id="activeAvatar">E</div>
+          <div class="chat-title-wrap">
+            <div class="chat-title" id="activeChatTitle">Turma ENEM-2026</div>
+            <div class="chat-status" id="activeChatStatus">Conectado</div>
+          </div>
+        </div>
+        <div class="chat-header-actions">
+          <button class="pill-btn" id="toggleSimuladoBtn">Simulado</button>
+          <button class="pill-btn" id="copyInviteBtn">Convidar</button>
+        </div>
+      </header>
+
+      <section class="simulado-drawer" id="simuladoDrawer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:0.82rem; color:var(--accent);" id="qTag">QUESTÃO ENEM</strong>
+          <button class="pill-btn" id="nextQuestionBtn">Próxima questão →</button>
+        </div>
+        <div class="simulado-q" id="qText"></div>
+        <div class="simulado-opts" id="qOptions"></div>
+      </section>
+
+      <section class="messages-area" id="messagesArea"></section>
+
+      <footer class="composer">
+        <input type="file" id="imageInput" accept="image/*" hidden />
+        <button class="icon-btn" id="attachImgBtn" title="Enviar foto">📷</button>
+        <input type="text" id="msgInput" placeholder="Mensagem" autocomplete="off" />
+        <button class="send-btn" id="micBtn" title="Gravar áudio">🎤</button>
+        <button class="send-btn" id="sendTextBtn" title="Enviar" style="display:none;">➤</button>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      set,
+      onChildAdded,
+      onValue,
+      off
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDYc4Yx_5rlAtzZ8Aor9SrmZWG01geC4CY",
+      authDomain: "estudo-enem-6f500.firebaseapp.com",
+      databaseURL: "https://estudo-enem-6f500-default-rtdb.firebaseio.com",
+      projectId: "estudo-enem-6f500",
+      storageBucket: "estudo-enem-6f500.firebasestorage.app",
+      messagingSenderId: "785023151519",
+      appId: "1:785023151519:web:2e9019f9736976a7be61aa",
+      measurementId: "G-YGCCLWLPN5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    let userName = localStorage.getItem("enem_user_name") || "";
+    let userPhoneE164 = localStorage.getItem("enem_user_phone") || "";
+    let senderId = userPhoneE164
+      ? "tel_" + userPhoneE164
+      : (localStorage.getItem("enem_client_id") || ("u_" + Math.random().toString(36).slice(2, 10)));
+    localStorage.setItem("enem_client_id", senderId);
+
+    let chats = JSON.parse(localStorage.getItem("enem_chats_v3") || "null") || [
+      { id: "grupo-enem-2026", name: "Turma ENEM-2026", type: "group", subtitle: "Grupo de estudos" }
+    ];
+    let activeChatId = chats[0].id;
+    let activeMessagesRef = null;
+    let activeStatusRef = null;
+    const renderedIds = new Set();
+    let isSending = false;
+
+    const onboarding = document.getElementById("onboarding");
+    const setupName = document.getElementById("setupName");
+    const setupDdi = document.getElementById("setupDdi");
+    const setupPhone = document.getElementById("setupPhone");
+    const saveProfileBtn = document.getElementById("saveProfileBtn");
+    const myAvatar = document.getElementById("myAvatar");
+    const myDisplayName = document.getElementById("myDisplayName");
+    const myPhoneSub = document.getElementById("myPhoneSub");
+    const chatList = document.getElementById("chatList");
+    const appShell = document.getElementById("appShell");
+    const activeAvatar = document.getElementById("activeAvatar");
+    const activeChatTitle = document.getElementById("activeChatTitle");
+    const activeChatStatus = document.getElementById("activeChatStatus");
+    const messagesArea = document.getElementById("messagesArea");
+    const msgInput = document.getElementById("msgInput");
+    const sendTextBtn = document.getElementById("sendTextBtn");
+    const micBtn = document.getElementById("micBtn");
+    const attachImgBtn = document.getElementById("attachImgBtn");
+    const imageInput = document.getElementById("imageInput");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => (toastEl.style.display = "none"), 2800);
+    }
+
+    function onlyDigits(val) {
+      return String(val || "").replace(/\D/g, "");
+    }
+
+    function formatBrPhoneInput(val) {
+      const d = onlyDigits(val).slice(0, 11);
+      if (d.length <= 2) return d;
+      if (d.length <= 6) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+      if (d.length <= 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+      return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    }
+
+    function normalizePhone(ddi, rawPhone) {
+      let digits = onlyDigits(rawPhone);
+      const cleanDdi = onlyDigits(ddi) || "55";
+      if (!digits) return "";
+      if (digits.startsWith("0")) digits = digits.slice(1);
+      if (!digits.startsWith(cleanDdi) && cleanDdi === "55" && (digits.length === 10 || digits.length === 11)) {
+        digits = "55" + digits;
+      } else if (!digits.startsWith(cleanDdi)) {
+        digits = cleanDdi + digits;
+      }
+      return digits;
+    }
+
+    function formatDisplayPhone(e164) {
+      const d = onlyDigits(e164);
+      if (!d) return "";
+      if (d.startsWith("55") && d.length >= 12) {
+        const local = d.slice(2);
+        const ddd = local.slice(0, 2);
+        const num = local.slice(2);
+        if (num.length === 9) return `+55 (${ddd}) ${num.slice(0, 5)}-${num.slice(5)}`;
+        if (num.length === 8) return `+55 (${ddd}) ${num.slice(0, 4)}-${num.slice(4)}`;
+      }
+      return "+" + d;
+    }
+
+    function buildDirectPhoneRoomId(phoneA, phoneB) {
+      const a = onlyDigits(phoneA);
+      const b = onlyDigits(phoneB);
+      const pair = [a, b].sort();
+      return `dm_${pair[0]}_${pair[1]}`;
+    }
+
+    function sanitizeGroupId(raw) {
+      return "grupo-" + (raw.trim().toLowerCase().replace(/[^a-z0-9-_]/g, "-").replace(/-+/g, "-").slice(0, 32) || "enem-2026");
+    }
+
+    function saveChats() {
+      localStorage.setItem("enem_chats_v3", JSON.stringify(chats));
+    }
+
+    setupPhone.addEventListener("input", () => {
+      if (setupDdi.value === "55") {
+        setupPhone.value = formatBrPhoneInput(setupPhone.value);
+      }
+    });
+
+    document.getElementById("modalPhoneInput").addEventListener("input", (e) => {
+      if (document.getElementById("modalDdi").value === "55") {
+        e.target.value = formatBrPhoneInput(e.target.value);
+      }
+    });
+
+    function updateProfileUI() {
+      if (!userName || !userPhoneE164) {
+        setupName.value = userName;
+        if (userPhoneE164) {
+          setupPhone.value = formatDisplayPhone(userPhoneE164);
+        }
+        onboarding.style.display = "flex";
+        return;
+      }
+      onboarding.style.display = "none";
+      myDisplayName.textContent = userName;
+      myPhoneSub.textContent = formatDisplayPhone(userPhoneE164);
+      myAvatar.textContent = userName.charAt(0).toUpperCase();
+      senderId = "tel_" + userPhoneE164;
+      localStorage.setItem("enem_client_id", senderId);
+    }
+
+    saveProfileBtn.addEventListener("click", () => {
+      const nameVal = setupName.value.trim();
+      const phoneVal = normalizePhone(setupDdi.value, setupPhone.value);
+      if (!nameVal) return showToast("Digite seu nome.");
+      if (phoneVal.length < 10) return showToast("Digite um número de telefone válido com DDD.");
+
+      userName = nameVal;
+      userPhoneE164 = phoneVal;
+      senderId = "tel_" + userPhoneE164;
+      localStorage.setItem("enem_user_name", userName);
+      localStorage.setItem("enem_user_phone", userPhoneE164);
+      localStorage.setItem("enem_client_id", senderId);
+
+      updateProfileUI();
+      openChat(activeChatId);
+      showToast("Telefone conectado: " + formatDisplayPhone(userPhoneE164));
+    });
+
+    function openProfileEditor() {
+      setupName.value = userName;
+      setupPhone.value = userPhoneE164 ? formatDisplayPhone(userPhoneE164) : "";
+      onboarding.style.display = "flex";
+    }
+
+    document.getElementById("editProfileBtn").addEventListener("click", openProfileEditor);
+    document.getElementById("editPhoneQuickBtn").addEventListener("click", openProfileEditor);
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tel")) {
+      const targetTel = normalizePhone("55", params.get("tel"));
+      const inviterName = params.get("nome") || formatDisplayPhone(targetTel);
+      if (userPhoneE164 && targetTel) {
+        const roomId = buildDirectPhoneRoomId(userPhoneE164, targetTel);
+        if (!chats.some((c) => c.id === roomId)) {
+          chats.unshift({
+            id: roomId,
+            name: inviterName,
+            phone: targetTel,
+            type: "private",
+            subtitle: formatDisplayPhone(targetTel)
+          });
+          saveChats();
+        }
+        activeChatId = roomId;
+      }
+    } else if (params.get("grupo")) {
+      const grpId = sanitizeGroupId(params.get("grupo"));
+      const grpName = params.get("nome") || grpId;
+      if (!chats.some((c) => c.id === grpId)) {
+        chats.unshift({ id: grpId, name: grpName, type: "group", subtitle: "Grupo ENEM" });
+        saveChats();
+      }
+      activeChatId = grpId;
+    }
+
+    function renderChatList() {
+      chatList.innerHTML = "";
+      chats.forEach((chat) => {
+        const item = document.createElement("div");
+        item.className = "chat-item" + (chat.id === activeChatId ? " active" : "");
+        const subText = chat.phone ? formatDisplayPhone(chat.phone) : (chat.subtitle || "Grupo de estudos");
+        item.innerHTML = `
+          <div class="avatar ${chat.type === "private" ? "private" : ""}">${chat.name.charAt(0).toUpperCase()}</div>
+          <div class="chat-item-info">
+            <div class="chat-item-top">
+              <span class="chat-item-title">${escapeHtml(chat.name)}</span>
+              <span class="chat-item-tag">${chat.type === "private" ? "Privado" : "Grupo"}</span>
+            </div>
+            <div class="chat-item-sub">${escapeHtml(subText)}</div>
+          </div>
+        `;
+        item.addEventListener("click", () => {
+          openChat(chat.id);
+          appShell.classList.add("in-chat");
+        });
+        chatList.appendChild(item);
+      });
+    }
+
+    function openChat(chatId) {
+      activeChatId = chatId;
+      const chat = chats.find((c) => c.id === chatId) || { id: chatId, name: chatId, type: "group" };
+      activeChatTitle.textContent = chat.name;
+      activeAvatar.textContent = chat.name.charAt(0).toUpperCase();
+      activeAvatar.className = "avatar " + (chat.type === "private" ? "private" : "");
+      renderChatList();
+
+      if (activeMessagesRef) off(activeMessagesRef);
+      if (activeStatusRef) off(activeStatusRef);
+
+      renderedIds.clear();
+      messagesArea.innerHTML = "";
+
+      activeMessagesRef = ref(db, `rooms/${chatId}/messages`);
+      onChildAdded(activeMessagesRef, (snapshot) => {
+        const key = snapshot.key;
+        if (renderedIds.has(key)) return;
+        renderedIds.add(key);
+        renderMessage(snapshot.val());
+      });
+
+      activeStatusRef = ref(db, `rooms/${chatId}/typing`);
+      onValue(activeStatusRef, (snap) => {
+        const data = snap.val() || {};
+        const others = Object.entries(data)
+          .filter(([uid, info]) => uid !== senderId && info && info.state)
+          .map(([, info]) => `${info.name} ${info.state}`);
+        const baseSub = chat.phone ? formatDisplayPhone(chat.phone) : "Grupo ENEM";
+        activeChatStatus.textContent = others.length ? others.join(", ") : baseSub;
+      });
+    }
+
+    function setTypingState(state) {
+      if (!activeChatId || !userName) return;
+      set(ref(db, `rooms/${activeChatId}/typing/${senderId}`), {
+        name: userName,
+        phone: userPhoneE164,
+        state: state || ""
+      }).catch(() => {});
+    }
+
+    function renderMessage(msg) {
+      if (!msg) return;
+      const isMine = msg.senderId === senderId;
+      const row = document.createElement("div");
+      row.className = "msg-row " + (isMine ? "mine" : "theirs");
+
+      const timeStr = msg.timestamp
+        ? new Date(msg.timestamp).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+        : "";
+
+      let bodyHtml = "";
+      if (msg.type === "image" && msg.media) {
+        bodyHtml = `<img src="${msg.media}" alt="Imagem enviada" />`;
+      } else if (msg.type === "audio" && msg.media) {
+        bodyHtml = `<audio controls preload="metadata" src="${msg.media}"></audio>`;
+      } else {
+        bodyHtml = `<div>${escapeHtml(msg.text || "")}</div>`;
+      }
+
+      row.innerHTML = `
+        <div class="msg-bubble">
+          ${!isMine ? `<div class="msg-sender">${escapeHtml(msg.senderName || "Participante")}</div>` : ""}
+          ${bodyHtml}
+          <div class="msg-meta">${timeStr}</div>
+        </div>
+      `;
+
+      messagesArea.appendChild(row);
+      messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    async function sendMessage(payload) {
+      if (isSending) return;
+      isSending = true;
+      try {
+        const msgRef = push(ref(db, `rooms/${activeChatId}/messages`));
+        await set(msgRef, {
+          senderId,
+          senderName: userName || "Estudante",
+          senderPhone: userPhoneE164 || "",
+          timestamp: Date.now(),
+          ...payload
+        });
+      } catch (err) {
+        showToast("Erro ao enviar. Verifique a conexão.");
+      } finally {
+        isSending = false;
+        setTypingState("");
+      }
+    }
+
+    msgInput.addEventListener("input", () => {
+      const hasText = msgInput.value.trim().length > 0;
+      sendTextBtn.style.display = hasText ? "flex" : "none";
+      micBtn.style.display = hasText ? "none" : "flex";
+      setTypingState(hasText ? "digitando..." : "");
+    });
+
+    async function handleSendText() {
+      const text = msgInput.value.trim();
+      if (!text) return;
+      msgInput.value = "";
+      sendTextBtn.style.display = "none";
+      micBtn.style.display = "flex";
+      await sendMessage({ type: "text", text });
+    }
+
+    sendTextBtn.addEventListener("click", handleSendText);
+    msgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleSendText();
+      }
+    });
+
+    attachImgBtn.addEventListener("click", () => imageInput.click());
+    imageInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = async () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.72);
+          await sendMessage({ type: "image", media: compressed });
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      imageInput.value = "";
+    });
+
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isRecording = false;
+
+    function getSupportedAudioMime() {
+      const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+      for (const t of types) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t;
+      }
+      return "";
+    }
+
+    micBtn.addEventListener("click", async () => {
+      if (isRecording && mediaRecorder) {
+        mediaRecorder.stop();
+        isRecording = false;
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤";
+        setTypingState("");
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        return showToast("Navegador sem suporte a microfone.");
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = getSupportedAudioMime();
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) audioChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          const finalType = mediaRecorder.mimeType || "audio/webm";
+          const blob = new Blob(audioChunks, { type: finalType });
+          if (blob.size < 400) return showToast("Áudio muito curto.");
+          if (blob.size > 1500000) return showToast("Áudio muito longo. Grave até 30s.");
+
+          const reader = new FileReader();
+          reader.onloadend = async () => {
+            await sendMessage({ type: "audio", media: reader.result });
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        mediaRecorder.start();
+        isRecording = true;
+        micBtn.classList.add("recording");
+        micBtn.textContent = "⏹";
+        setTypingState("gravando áudio...");
+        showToast("Gravando... toque no quadrado para enviar.");
+      } catch (err) {
+        showToast("Permita o acesso ao microfone no navegador.");
+      }
+    });
+
+    const chatModal = document.getElementById("chatModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalRoomName = document.getElementById("modalRoomName");
+    const modalPhoneGroup = document.getElementById("modalPhoneGroup");
+    const modalGroupCodeGroup = document.getElementById("modalGroupCodeGroup");
+    const modalDdi = document.getElementById("modalDdi");
+    const modalPhoneInput = document.getElementById("modalPhoneInput");
+    const modalGroupCode = document.getElementById("modalGroupCode");
+    let modalType = "private";
+
+    function openNewChatModal(type) {
+      if (!userPhoneE164) {
+        openProfileEditor();
+        return showToast("Cadastre seu telefone primeiro para iniciar chats privados.");
+      }
+      modalType = type;
+      modalRoomName.value = "";
+      if (type === "private") {
+        modalTitle.textContent = "Nova Conversa por Telefone";
+        modalPhoneGroup.style.display = "flex";
+        modalGroupCodeGroup.style.display = "none";
+        modalPhoneInput.value = "";
+      } else {
+        modalTitle.textContent = "Novo Grupo de Estudos";
+        modalPhoneGroup.style.display = "none";
+        modalGroupCodeGroup.style.display = "flex";
+        modalGroupCode.value = "enem-" + Math.random().toString(36).slice(2, 6);
+      }
+      chatModal.classList.add("open");
+    }
+
+    document.getElementById("newPrivateBtn").addEventListener("click", () => openNewChatModal("private"));
+    document.getElementById("newGroupBtn").addEventListener("click", () => openNewChatModal("group"));
+    document.getElementById("closeModalBtn").addEventListener("click", () => chatModal.classList.remove("open"));
+
+    document.getElementById("confirmModalBtn").addEventListener("click", () => {
+      if (modalType === "private") {
+        const friendPhone = normalizePhone(modalDdi.value, modalPhoneInput.value);
+        if (friendPhone.length < 10) return showToast("Digite o número com DDD do amigo.");
+        if (friendPhone === userPhoneE164) return showToast("Digite o número de outra pessoa.");
+
+        const roomId = buildDirectPhoneRoomId(userPhoneE164, friendPhone);
+        const contactName = modalRoomName.value.trim() || formatDisplayPhone(friendPhone);
+
+        if (!chats.some((c) => c.id === roomId)) {
+          chats.unshift({
+            id: roomId,
+            name: contactName,
+            phone: friendPhone,
+            type: "private",
+            subtitle: formatDisplayPhone(friendPhone)
+          });
+          saveChats();
+        }
+        chatModal.classList.remove("open");
+        openChat(roomId);
+        appShell.classList.add("in-chat");
+      } else {
+        const grpId = sanitizeGroupId(modalGroupCode.value);
+        const grpName = modalRoomName.value.trim() || "Grupo ENEM";
+        if (!chats.some((c) => c.id === grpId)) {
+          chats.unshift({ id: grpId, name: grpName, type: "group", subtitle: "Grupo ENEM" });
+          saveChats();
+        }
+        chatModal.classList.remove("open");
+        openChat(grpId);
+        appShell.classList.add("in-chat");
+      }
+    });
+
+    document.getElementById("copyInviteBtn").addEventListener("click", async () => {
+      const chat = chats.find((c) => c.id === activeChatId) || { id: activeChatId, name: activeChatId, type: "group" };
+      const url = new URL(window.location.origin + window.location.pathname);
+
+      if (chat.type === "private" && userPhoneE164) {
+        url.searchParams.set("tel", userPhoneE164);
+        url.searchParams.set("nome", userName);
+      } else {
+        url.searchParams.set("grupo", chat.id.replace(/^grupo-/, ""));
+        url.searchParams.set("nome", chat.name);
+      }
+
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        showToast("Link copiado! Envie para o seu amigo entrar.");
+      } catch {
+        showToast("Link: " + url.toString());
+      }
+    });
+
+    document.getElementById("backToListBtn").addEventListener("click", () => {
+      appShell.classList.remove("in-chat");
+    });
+
+    const questions = [
+      {
+        tag: "CIÊNCIAS HUMANAS • FILOSOFIA",
+        text: "(ENEM) Para Jürgen Habermas, a esfera pública é o espaço social onde cidadãos debatem livremente temas de interesse coletivo sem coerção estatal ou de mercado. O fortalecimento da democracia deliberativa depende diretamente da:",
+        options: [
+          "A) Centralização das decisões políticas em conselhos técnicos.",
+          "B) Participação argumentativa dos cidadãos em espaços livres de debate.",
+          "C) Substituição do diálogo social por regras exclusivas de mercado.",
+          "D) Restrição da liberdade de expressão aos meios oficiais."
+        ],
+        answer: 1
+      },
+      {
+        tag: "CIÊNCIAS DA NATUREZA • BIOLOGIA",
+        text: "(ENEM) Em ambientes aquáticos que recebem grande carga de esgoto doméstico não tratado, observa-se intensa proliferação de algas seguida pela morte de peixes por asfixia. Esse fenômeno é denominado:",
+        options: [
+          "A) Magnificação trófica.",
+          "B) Eutrofização artificial.",
+          "C) Inversão térmica.",
+          "D) Lixiviação do solo."
+        ],
+        answer: 1
+      }
+    ];
+
+    let qIdx = 0;
+    const simuladoDrawer = document.getElementById("simuladoDrawer");
+    const toggleSimuladoBtn = document.getElementById("toggleSimuladoBtn");
+
+    function renderQuestion() {
+      const q = questions[qIdx];
+      document.getElementById("qTag").textContent = q.tag;
+      document.getElementById("qText").textContent = q.text;
+      const optsEl = document.getElementById("qOptions");
+      optsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          btn.classList.add(i === q.answer ? "correct" : "wrong");
+        });
+        optsEl.appendChild(btn);
+      });
+    }
+
+    toggleSimuladoBtn.addEventListener("click", () => {
+      simuladoDrawer.classList.toggle("open");
+      toggleSimuladoBtn.classList.toggle("active");
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      qIdx = (qIdx + 1) % questions.length;
+      renderQuestion();
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    updateProfileUI();
+    renderQuestion();
+    openChat(activeChatId);
+  </script>
+</body>
+</html>
